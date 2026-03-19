@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTMIFI | Controle Total das Suas Campanhas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #050a15;
+            --bg-card: #0d1425;
+            --primary-blue: #0070f3;
+            --neon-blue: #00d4ff;
+            --text-white: #ffffff;
+            --text-gray: #94a3b8;
+            --gradient: linear-gradient(135deg, #0070f3 0%, #00d4ff 100%);
+            --glow: 0 0 20px rgba(0, 112, 243, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 10, 21, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+        }
+
+        .btn-download-sm {
+            background: var(--gradient);
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: var(--glow);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 180px 5% 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(0, 112, 243, 0.15) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main {
+            background: var(--gradient);
+            padding: 20px 50px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: var(--glow);
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+        }
+
+        .email-notice {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .mockup-container {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        .mockup-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- Benefícios --- */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* --- Como Funciona --- */
+        .steps {
+            background: rgba(0, 112, 243, 0.03);
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .step-num {
+            background: var(--gradient);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* --- Depoimentos --- */
+        .testimonial-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .user-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #222;
+        }
+
+        /* --- Urgência e CTA --- */
+        .urgency {
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1551288049-bbb65216d785?auto=format&fit=crop&q=80&w=1470') center/cover;
+            padding: 100px 5%;
+            border-radius: 30px;
+            margin: 0 5% 100px;
+        }
+
+        .countdown {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--neon-blue);
+            margin: 20px 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 60px 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* --- Animações --- */
+        [data-aos] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        [data-aos].active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            header nav { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .step-item { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">UTMIFY</div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#beneficios">Benefícios</a>
+            <a href="#funcionalidades">Funcionalidades</a>
+            <a href="#depoimentos">Depoimentos</a>
+        </nav>
+        <a href="https://pay.sunize.com.br/thLvpQXZ" target="_blank" class="btn-download-sm">COMPRAR AGORA</a>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1 data-aos>Controle total das suas campanhas na palma da mão</h1>
+        <p data-aos>Dashboard completo, rápido e inteligente para escalar seus resultados de forma profissional.</p>
+        
+        <div class="hero-badges" data-aos>
+            <div class="badge"><i data-lucide="check-circle"></i> Serve em iOS e Android</div>
+            <div class="badge"><i data-lucide="zap"></i> APK Completo</div>
+            <div class="badge"><i data-lucide="edit-3"></i> APK Editável</div>
+        </div>
+
+        <div class="btn-container" data-aos>
+            <a href="https://pay.sunize.com.br/thLvpQXZ" target="_blank" class="btn-main">COMPRAR AGORA</a>
+            <p class="email-notice">*O APK será enviado por e-mail após a confirmação do pagamento.</p>
+        </div>
+
+        <div class="mockup-container" data-aos>
+            <img src="https://images.unsplash.com/photo-1551288049-bbb65216d785?auto=format&fit=crop&q=80&w=1470" alt="UTMIFY Dashboard">
+        </div>
+    </section>
+
+    <section class="section" id="beneficios">
+        <div class="section-title">
+            <h2 style="font-size: 2.5rem;">Por que escolher o UTMIFY?</h2>
+        </div>
+        <div class="grid-cards">
+            <div class="card" data-aos>
+                <i data-lucide="bar-chart-3" size="40"></i>
+                <h3>Monitoramento Real</h3>
+                <p>Acompanhe cada clique e conversão no exato momento em que acontecem.</p>
+            </div>
+            <div class="card" data-aos>
+                <i data-lucide="trending-up" size="40"></i>
+                <h3>Aumento de Performance</h3>
+                <p>Identifique rapidamente quais criativos estão trazendo lucro e quais devem ser pausados.</p>
+            </div>
+            <div class="card" data-aos>
+                <i data-lucide="cpu" size="40"></i>
+                <h3>Interface Simples</h3>
+                <p>Design intuitivo feito por quem entende de tráfego pago para quem opera tráfego pago.</p>
+            </div>
+            <div class="card" data-aos>
+                <i data-lucide="shield-check" size="40"></i>
+                <h3>Controle Total</h3>
+                <p>Gerencie múltiplas contas e campanhas em um único lugar sem complicações.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section steps">
+        <div class="section-title">
+            <h2>Como Começar Agora</h2>
+        </div>
+        <div class="step-item" data-aos>
+            <div class="step-num">1</div>
+            <div>
+                <h3>Realize a Compra</h3>
+                <p>Clique em comprar agora e finalize o pagamento na plataforma segura Sunize.</p>
+            </div>
+        </div>
+        <div class="step-item" data-aos>
+            <div class="step-num">2</div>
+            <div>
+                <h3>Verifique seu E-mail</h3>
+                <p>Assim que o pagamento for confirmado, você receberá o link para baixar o APK.</p>
+            </div>
+        </div>
+        <div class="step-item" data-aos>
+            <div class="step-num">3</div>
+            <div>
+                <h3>Instale e Configure</h3>
+                <p>Siga as instruções para instalar no seu dispositivo e conectar suas campanhas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="depoimentos">
+        <div class="section-title">
+            <h2>Quem Usa, Recomenda</h2>
+        </div>
+        <div class="grid-cards">
+            <div class="testimonial-card" data-aos>
+                <div class="user-info">
+                    <img src="https://i.pravatar.cc/150?u=1" alt="User">
+                    <div><strong>Marcos Silva</strong><br><small>Gestor de Tráfego</small></div>
+                </div>
+                <p>"Depois que comecei a usar o UTMIFY, minhas campanhas escalaram muito! A velocidade de análise é bizarra."</p>
+            </div>
+            <div class="testimonial-card" data-aos>
+                <div class="user-info">
+                    <img src="https://i.pravatar.cc/150?u=2" alt="User">
+                    <div><strong>Ana Beatriz</strong><br><small>Infoprodutora</small></div>
+                </div>
+                <p>"O fato de ser editável facilitou muito minha vida para criar meu próprio ecossistema de dados."</p>
+            </div>
+            <div class="testimonial-card" data-aos>
+                <div class="user-info">
+                    <img src="https://i.pravatar.cc/150?u=3" alt="User">
+                    <div><strong>Rodrigo Oliveira</strong><br><small>Afiliado Pro</small></div>
+                </div>
+                <p>"Melhor ferramenta de 2026. Indispensável para quem quer profissionalizar o negócio."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="urgency" id="download">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Acesso Limitado</h2>
+        <p>Aproveite enquanto o sistema está disponível para novos usuários.</p>
+        <div class="countdown" id="timer">14:59</div>
+        <div class="btn-container">
+            <a href="https://pay.sunize.com.br/thLvpQXZ" target="_blank" class="btn-main">COMPRAR AGORA</a>
+            <p class="email-notice">*O APK será enviado por e-mail após a confirmação do pagamento.</p>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-gray);">Pagamento Seguro via Sunize</p>
+    </section>
+
+    <footer>
+        <div class="logo">UTMIFY</div>
+        <p>© 2026 UTMIFY - Todos os direitos reservados.</p>
+        <div style="margin-top: 20px; opacity: 0.5;">
+            <a href="#" style="color: white; margin: 0 10px; font-size: 0.8rem;">Termos de Uso</a>
+            <a href="#" style="color: white; margin: 0 10px; font-size: 0.8rem;">Privacidade</a>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializa Ícones
+        lucide.createIcons();
+
+        // Animação ao scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+
+        // Timer de Urgência Fake
+        let time = 15 * 60;
+        const timerElement = document.getElementById('timer');
+
+        setInterval(() => {
+            let minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            timerElement.innerHTML = `${minutes}:${seconds}`;
+            if (time > 0) time--;
+        }, 1000);
+    </script>
+</body>
+</html>
